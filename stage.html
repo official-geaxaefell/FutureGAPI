@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body{margin:0;min-height:100vh;font-family:Arial, Helvetica, sans-serif;background:linear-gradient(#5f5f5f,black);}
+        div{position:absolute;top:10px;left:10px}
+        b{color:grey;}
+        p{color:black;}
+        .gear{animation: rotation 1s linear infinite;position:fixed;top:50%;left:50%;}
+        @keyframes rotation {
+            from {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+            to {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+    </style>
+    <title>Session stage</title>
+</head>
+<body>
+    <img src="/gear.svg" id="g" class="gear">
+    <div>
+        <b id="stage">stage</b>
+        <p id="dop">You can close this page.</p>
+    </div>
+</body>
+<script type="module">
+    const stage = document.getElementById("stage");
+    const dop = document.getElementById("dop");   
+    stage.style.display = "none";
+    dop.style.display = "none";
+    const g = document.getElementById("g")
+    try{
+        const res = await fetch(window.location.href,{
+            method: "POST"
+        });
+        const result = await res.text();
+        stage.textContent = result;
+    }
+    catch{
+        stage.textContent = "Something went wrong...";
+    }
+    finally{
+        g.classList.remove("gear");
+    }
+    g.style.display = "none";
+    stage.style.display = "block";
+    dop.style.display = "block";
+</script>
+</html>
